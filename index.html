@@ -14,6 +14,9 @@
     <!-- Lucide Icons (opcional, mas melhora o visual) -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="style.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 </head>
 
 <body>
@@ -69,6 +72,10 @@
                 </div>
             </section>
 
+            <div id="map-container" class="map-card hidden">
+                <div id="map"></div>
+            </div>
+
             <div id="loading-spinner" class="spinner hidden"></div>
             <p id="error-message" class="error-text hidden"></p>
         </main>
@@ -78,6 +85,9 @@
         </footer>
     </div>
 
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="script.js"></script>
     <script>
         // Inicializar ícones do Lucide corretamente

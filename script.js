@@ -16,6 +16,11 @@ const locationBtn = document.getElementById('location-btn');
 const weatherDisplay = document.getElementById('weather-display');
 const loadingSpinner = document.getElementById('loading-spinner');
 const errorMessage = document.getElementById('error-message');
+const mapContainer = document.getElementById('map-container');
+
+// VARIÁVEL GLOBAL DO MAPA
+let map = null;
+let marker = null;
 
 const cityNameEl = document.getElementById('city-name');
 const tempEl = document.getElementById('temperature');
@@ -81,6 +86,40 @@ function exibirClima(dados) {
     windEl.textContent = `${Math.round(dados.wind.speed * 3.6)} km/h`; // Converter m/s para km/h
 
     exibirStatus('success');
+    
+    // Atualizar o mapa com as coordenadas da API
+    if (dados.coord) {
+        atualizarMapa(dados.coord.lat, dados.coord.lon, dados.name);
+    }
+}
+
+// --- 3. LÓGICA DO MAPA (Leaflet.js) ---
+function atualizarMapa(lat, lon, nomeCidade) {
+    // Mostrar o container do mapa
+    mapContainer.classList.remove('hidden');
+
+    // Se o mapa ainda não foi inicializado
+    if (map === null) {
+        map = L.map('map').setView([lat, lon], 13);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        marker = L.marker([lat, lon]).addTo(map)
+            .bindPopup(`<b>${nomeCidade}</b>`)
+            .openPopup();
+    } else {
+        // Se já existe, apenas atualiza posição e marcador
+        map.setView([lat, lon], 13);
+        marker.setLatLng([lat, lon]);
+        marker.setPopupContent(`<b>${nomeCidade}</b>`).openPopup();
+    }
+
+    // Corrige problema de renderização se o container estava oculto
+    setTimeout(() => {
+        map.invalidateSize();
+    }, 400);
 }
 
 // --- 3. PERSISTÊNCIA NO LOCALSTORAGE ---
@@ -142,9 +181,11 @@ function exibirStatus(status, message = "") {
         loadingSpinner.classList.remove('hidden');
     } else if (status === 'success') {
         weatherDisplay.classList.remove('hidden');
+        // O mapa aparece controlado pela função atualizarMapa
     } else if (status === 'error') {
         errorMessage.textContent = message;
         errorMessage.classList.remove('hidden');
+        mapContainer.classList.add('hidden'); // Ocultar mapa em caso de erro
     }
 }
 
