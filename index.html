@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clima Express - Estação Meteorológica Pessoal</title>
+    <!-- Favicon -->
+    <link rel="icon" href="https://openweathermap.org/img/wn/02d@2x.png">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons (opcional, mas melhora o visual) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-overlay"></div>
+
+    <div class="container">
+        <header>
+            <h1><i data-lucide="cloud-sun"></i> Clima Express</h1>
+            <p>Sua estação meteorológica em tempo real</p>
+        </header>
+
+        <main>
+            <section class="search-box">
+                <div class="input-group">
+                    <input type="text" id="city-input" placeholder="Digite o nome da cidade..." spellcheck="false">
+                    <button id="search-btn" title="Buscar Cidade">
+                        <i data-lucide="search"></i>
+                    </button>
+                    <button id="location-btn" class="secondary-btn" title="Usar Minha Localização">
+                        <i data-lucide="map-pin"></i>
+                    </button>
+                </div>
+            </section>
+
+            <section id="weather-display" class="weather-card hidden">
+                <!-- Conteúdo gerado via JS -->
+                <div class="weather-info">
+                    <h2 id="city-name">--</h2>
+                    <div class="temp-container">
+                        <span id="temperature">--</span><span class="unit">°C</span>
+                    </div>
+                    <div class="description-container">
+                        <img id="weather-icon" src="" alt="Ícone do clima">
+                        <p id="weather-description">--</p>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <i data-lucide="droplets"></i>
+                        <div>
+                            <span id="humidity">--%</span>
+                            <small>Umidade</small>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i data-lucide="wind"></i>
+                        <div>
+                            <span id="wind-speed">-- km/h</span>
+                            <small>Vento</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div id="loading-spinner" class="spinner hidden"></div>
+            <p id="error-message" class="error-text hidden"></p>
+        </main>
+
+        <footer>
+            <p>© 2026 T1.P1.A3 - Serviços em Nuvem | Prof. Vagner Simões Santos</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Inicializar ícones do Lucide corretamente
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+    </script>
+</body>
+
+</html>
